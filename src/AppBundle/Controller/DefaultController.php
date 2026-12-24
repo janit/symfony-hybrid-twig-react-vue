@@ -88,7 +88,7 @@ class DefaultController extends Controller
         if (!$cache->has($cacheKey)) {
 
             $em = $this->get('doctrine.orm.default_entity_manager');
-            $apartments = $em->getRepository('App:Apartment')->findByLimit(10);
+            $apartments = $em->getRepository('AppBundle:Apartment')->findByLimit(10);
 
             $cache->set($cacheKey, $apartments, 3600);
         }
